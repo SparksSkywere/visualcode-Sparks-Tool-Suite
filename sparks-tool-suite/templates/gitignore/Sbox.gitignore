@@ -1,0 +1,17 @@
+## S&box
+.sbox/
+.intermediate/
+code/bin/
+code/obj/
+*.csproj.user
+*.sln
+.vs/
+bin/
+obj/
+*.pdb
+*.dll
+*.exe
+assets/**/*.generated.*
+*.los
+*.scene_d
+*.prefab_d

@@ -1,0 +1,17 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run Sparks Tool Suite",
+      "type": "extensionHost",
+      "request": "launch",
+      "args": [
+        "--extensionDevelopmentPath=${workspaceFolder}/sparks-tool-suite"
+      ],
+      "outFiles": [
+        "${workspaceFolder}/sparks-tool-suite/dist/**/*.js"
+      ],
+      "preLaunchTask": "sparks-tool-suite: build"
+    }
+  ]
+}

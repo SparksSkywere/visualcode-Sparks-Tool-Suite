@@ -1,0 +1,16 @@
+.vscode/**
+src/**
+node_modules/**
+esbuild.mjs
+tsconfig.json
+package-lock.json
+**/*.map
+**/*.ts
+**/*.vsix
+assets/icon-512.png
+PLAN.md
+AUDIT.md
+CHANGES.md
+out/**
+scripts/**
+.gitignore
