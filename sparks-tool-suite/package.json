@@ -1,0 +1,190 @@
+{
+  "name": "sparks-tool-suite",
+  "displayName": "Sparks Tool Suite",
+  "description": "Small, lazy-loaded editor utilities with no telemetry.",
+  "publisher": "SkywereIndustries",
+  "version": "1.0.0",
+  "license": "GPL-3.0-only",
+  "icon": "assets/icon.png",
+  "homepage": "https://github.com/SparksSkywere/visualcode-Sparks-Tool-Suite",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SparksSkywere/visualcode-Sparks-Tool-Suite.git"
+  },
+  "bugs": {
+    "url": "https://github.com/SparksSkywere/visualcode-Sparks-Tool-Suite/issues"
+  },
+  "galleryBanner": {
+    "color": "#000000",
+    "theme": "dark"
+  },
+  "qna": "marketplace",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other",
+    "Snippets",
+    "Formatters"
+  ],
+  "keywords": [
+    "sparks",
+    "utilities",
+    "quotes",
+    "json",
+    "align",
+    "gitignore",
+    "snippets",
+    "zip",
+    "regex"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onCommand:sparks.toggleQuotes",
+    "onCommand:sparks.sortJson",
+    "onCommand:sparks.formatJson",
+    "onCommand:sparks.minifyJson",
+    "onCommand:sparks.align",
+    "onCommand:sparks.filterLines",
+    "onCommand:sparks.filterLinesOut",
+    "onCommand:sparks.regexPreview",
+    "onCommand:sparks.runFile",
+    "onCommand:sparks.addGitignore",
+    "onCommand:sparks.pasteImage",
+    "onCommand:sparks.copyRelativePath",
+    "onCommand:sparks.copyAbsolutePath",
+    "onCommand:sparks.copyFileName",
+    "onCommand:sparks.trimTrailingWhitespace",
+    "onCommand:sparks.sortLines",
+    "onCommand:sparks.uniqueLines",
+    "onCommand:sparks.reverseLines",
+    "onCommand:sparks.base64Encode",
+    "onCommand:sparks.base64Decode",
+    "onCommand:sparks.urlEncode",
+    "onCommand:sparks.urlDecode",
+    "onCommand:sparks.toUpper",
+    "onCommand:sparks.toLower",
+    "onCommand:sparks.insertUuid",
+    "onCommand:sparks.toggleCheckbox",
+    "onCommand:sparks.listZip",
+    "onCommand:sparks.extractZip",
+    "onCommand:sparks.extractZipHere"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "vue",
+        "aliases": ["Vue"],
+        "extensions": [".vue"]
+      },
+      {
+        "id": "vue-html",
+        "aliases": ["Vue HTML"]
+      }
+    ],
+    "commands": [
+      { "command": "sparks.toggleQuotes", "title": "Sparks: Toggle Quotes" },
+      { "command": "sparks.sortJson", "title": "Sparks: Sort JSON Keys" },
+      { "command": "sparks.formatJson", "title": "Sparks: Format JSON" },
+      { "command": "sparks.minifyJson", "title": "Sparks: Minify JSON" },
+      { "command": "sparks.align", "title": "Sparks: Align Selection" },
+      { "command": "sparks.filterLines", "title": "Sparks: Filter Lines (Keep Matches)" },
+      { "command": "sparks.filterLinesOut", "title": "Sparks: Filter Lines (Remove Matches)" },
+      { "command": "sparks.regexPreview", "title": "Sparks: Regex Preview" },
+      { "command": "sparks.runFile", "title": "Sparks: Run Current File" },
+      { "command": "sparks.addGitignore", "title": "Sparks: Add .gitignore" },
+      { "command": "sparks.pasteImage", "title": "Sparks: Paste Image into Markdown" },
+      { "command": "sparks.copyRelativePath", "title": "Sparks: Copy Relative Path" },
+      { "command": "sparks.copyAbsolutePath", "title": "Sparks: Copy Absolute Path" },
+      { "command": "sparks.copyFileName", "title": "Sparks: Copy File Name" },
+      { "command": "sparks.trimTrailingWhitespace", "title": "Sparks: Trim Trailing Whitespace" },
+      { "command": "sparks.sortLines", "title": "Sparks: Sort Lines" },
+      { "command": "sparks.uniqueLines", "title": "Sparks: Unique Lines" },
+      { "command": "sparks.reverseLines", "title": "Sparks: Reverse Lines" },
+      { "command": "sparks.base64Encode", "title": "Sparks: Base64 Encode" },
+      { "command": "sparks.base64Decode", "title": "Sparks: Base64 Decode" },
+      { "command": "sparks.urlEncode", "title": "Sparks: URL Encode" },
+      { "command": "sparks.urlDecode", "title": "Sparks: URL Decode" },
+      { "command": "sparks.toUpper", "title": "Sparks: To Upper Case" },
+      { "command": "sparks.toLower", "title": "Sparks: To Lower Case" },
+      { "command": "sparks.insertUuid", "title": "Sparks: Insert UUID" },
+      { "command": "sparks.toggleCheckbox", "title": "Sparks: Toggle Markdown Checkbox" },
+      { "command": "sparks.listZip", "title": "Sparks: List Zip Contents" },
+      { "command": "sparks.extractZip", "title": "Sparks: Extract Zip..." },
+      { "command": "sparks.extractZipHere", "title": "Sparks: Extract Zip Here" }
+    ],
+    "menus": {
+      "explorer/context": [
+        { "command": "sparks.listZip", "when": "resourceExtname == .zip", "group": "sparks@1" },
+        { "command": "sparks.extractZipHere", "when": "resourceExtname == .zip", "group": "sparks@2" },
+        { "command": "sparks.extractZip", "when": "resourceExtname == .zip", "group": "sparks@3" }
+      ],
+      "editor/context": [
+        { "command": "sparks.regexPreview", "when": "editorTextFocus && editorHasSelection", "group": "sparks" }
+      ]
+    },
+    "keybindings": [
+      { "command": "sparks.toggleQuotes", "key": "ctrl+shift+'", "when": "editorTextFocus" },
+      { "command": "sparks.runFile", "key": "ctrl+alt+r", "when": "editorTextFocus" }
+    ],
+    "snippets": [
+      { "language": "html", "path": "./snippets/html.code-snippets" },
+      { "language": "html", "path": "./snippets/html.json" },
+      { "language": "c", "path": "./snippets/c.json" },
+      { "language": "c", "path": "./snippets/c_time.json" },
+      { "language": "cpp", "path": "./snippets/cpp.json" },
+      { "language": "shellscript", "path": "./snippets/bash_sn.json" },
+      { "language": "javascript", "path": "./snippets/javascript.json" },
+      { "language": "typescript", "path": "./snippets/javascript.json" },
+      { "language": "javascriptreact", "path": "./snippets/javascript.json" },
+      { "language": "typescriptreact", "path": "./snippets/javascript.json" },
+      { "language": "vue", "path": "./snippets/javascript.json" },
+      { "language": "vue", "path": "./snippets/html.json" },
+      { "language": "vue", "path": "./snippets/vue.json" },
+      { "language": "vue-html", "path": "./snippets/html.json" },
+      { "language": "jade", "path": "./snippets/pug.json" },
+      { "language": "python", "path": "./snippets/python_base.json" },
+      { "language": "python", "path": "./snippets/python_comprehension.json" },
+      { "language": "python", "path": "./snippets/python_tkinter.json" },
+      { "language": "python", "path": "./snippets/python_util.json" },
+      { "language": "python", "path": "./snippets/python_unittest.json" },
+      { "language": "python", "path": "./snippets/pygame.json" }
+    ],
+    "markdown.previewStyles": [
+      "./media/markdown-preview.css"
+    ],
+    "configuration": {
+      "title": "Sparks Tool Suite",
+      "properties": {
+        "sparks.align.characters": {
+          "type": "array",
+          "default": ["=", ":", "=>", ","],
+          "description": "Characters to align on, tried in order. Longer tokens such as => are matched before their prefixes."
+        },
+        "sparks.pasteImage.folder": {
+          "type": "string",
+          "default": "images",
+          "description": "Folder (next to the Markdown file) where pasted images are saved."
+        },
+        "sparks.runFile.terminalName": {
+          "type": "string",
+          "default": "Sparks Run",
+          "description": "Terminal name reused when running the current file."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "check": "tsc --noEmit",
+    "package": "node esbuild.mjs --production && npx @vscode/vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^3.6.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.6.0"
+  }
+}
